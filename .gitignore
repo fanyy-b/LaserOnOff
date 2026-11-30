@@ -1,0 +1,11 @@
+# Local credentials and runtime state
+app/config.json
+app/.venv/
+app/venv/
+app/__pycache__/
+app/.pytest_cache/
+app/*.log
+*.py[cod]
+.env
+.DS_Store
+Thumbs.db
