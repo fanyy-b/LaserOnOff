@@ -1,0 +1,22 @@
+{
+  "lightburn": {
+    "base_url": "http://127.0.0.1:19520",
+    "secret": "",
+    "timeout_seconds": 3
+  },
+  "mqtt": {
+    "host": "192.168.1.10",
+    "port": 1883,
+    "username": "MQTT_USER",
+    "password": "CHANGE_ME",
+    "client_id": "laser_on_off_windows",
+    "topic": "laser/engraver/power/set",
+    "qos": 1
+  },
+  "automation": {
+    "poll_interval_seconds": 0.5,
+    "cooldown_seconds": 45,
+    "completion_min_progress": 99.0,
+    "log_progress": true
+  }
+}
