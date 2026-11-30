@@ -1,0 +1,28 @@
+alias: LaserOnOff - ovládání laserové zásuvky přes MQTT
+description: Převádí MQTT povely z Windows aplikace LaserOnOff na stávající zásuvku Immax.
+mode: queued
+max: 10
+
+triggers:
+  - trigger: mqtt
+    topic: laser/engraver/power/set
+
+conditions: []
+
+actions:
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.payload | upper == 'ON' }}"
+        sequence:
+          - action: switch.turn_on
+            target:
+              entity_id: switch.prodluzka_3x_immax_extension_cord_wifi_outlet_3
+
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.payload | upper == 'OFF' }}"
+        sequence:
+          - action: switch.turn_off
+            target:
+              entity_id: switch.prodluzka_3x_immax_extension_cord_wifi_outlet_3
